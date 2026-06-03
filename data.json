@@ -1,0 +1,32 @@
+{
+  "michael": {
+    "apache__lucene-11760": { "bash_before": 62, "delegate_idx": 63, "total_calls": 63 },
+    "axios__axios-4731": { "bash_before": 35, "delegate_idx": 36, "total_calls": 36 },
+    "fmtlib__fmt-1683": { "bash_before": 3, "delegate_idx": 4, "total_calls": 4 },
+    "gin-gonic__gin-1805": { "bash_before": 39, "delegate_idx": 40, "total_calls": 40 },
+    "laravel__framework-46234": { "bash_before": 27, "delegate_idx": 28, "total_calls": 28 },
+    "redis__redis-9733": { "bash_before": 68, "delegate_idx": 69, "total_calls": 69 },
+    "rubocop__rubocop-13362": { "bash_before": 17, "delegate_idx": 18, "total_calls": 18 },
+    "tokio-rs__axum-1119": { "bash_before": 15, "delegate_idx": 16, "total_calls": 16 }
+  },
+  "dwight": {
+    "apache__lucene-11760": { "bash_before": 57, "delegate_idx": 58, "total_calls": 58 },
+    "axios__axios-4731": { "bash_before": 54, "delegate_idx": 55, "total_calls": 55 },
+    "fmtlib__fmt-1683": { "bash_before": 76, "delegate_idx": 77, "total_calls": 77 },
+    "gin-gonic__gin-1805": { "bash_before": 64, "delegate_idx": 65, "total_calls": 65 },
+    "laravel__framework-46234": { "bash_before": 42, "delegate_idx": 43, "total_calls": 43 },
+    "redis__redis-9733": { "bash_before": 79, "delegate_idx": 80, "total_calls": 80 },
+    "rubocop__rubocop-13362": { "bash_before": 124, "delegate_idx": 125, "total_calls": 125 },
+    "tokio-rs__axum-1119": { "bash_before": 101, "delegate_idx": 102, "total_calls": 102 }
+  },
+  "manager": {
+    "apache__lucene-11760": { "bash_before": 34, "delegate_idx": 35, "total_calls": 35 },
+    "axios__axios-4731": { "bash_before": 48, "delegate_idx": 49, "total_calls": 49 },
+    "fmtlib__fmt-1683": { "bash_before": 55, "delegate_idx": 56, "total_calls": 56 },
+    "gin-gonic__gin-1805": { "bash_before": 73, "delegate_idx": 74, "total_calls": 74 },
+    "laravel__framework-46234": { "bash_before": 45, "delegate_idx": 46, "total_calls": 46 },
+    "redis__redis-9733": { "bash_before": 93, "delegate_idx": 94, "total_calls": 94 },
+    "rubocop__rubocop-13362": { "bash_before": 58, "delegate_idx": 59, "total_calls": 59 },
+    "tokio-rs__axum-1119": { "bash_before": 106, "delegate_idx": 107, "total_calls": 107 }
+  }
+}

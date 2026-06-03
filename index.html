@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Delegation in AI Coding Agents</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --text-secondary: #6b7280;
+      --border: #e5e7eb;
+      --accent-lucid: #3b82f6;
+      --accent-dark: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .section {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 1px solid var(--border);
+    }
+    .section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .persona-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .persona-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+    .persona-card.active {
+      border-color: var(--accent-lucid);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    .persona-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      border: 4px solid var(--border);
+      background: #f0f0f0;
+    }
+    .persona-card.active .persona-avatar {
+      border-color: var(--accent-lucid);
+    }
+    .persona-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .persona-role {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+    .stat-box {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .chart-container {
+      position: relative;
+      height: 400px;
+      margin-top: 1.5rem;
+    }
+    .chart-grid {
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .chart-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .methodology-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent-lucid);
+      padding: 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+    }
+    .methodology-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .methodology-box p, .methodology-box ul {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    .methodology-box ul {
+      margin-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .methodology-box li {
+      margin-bottom: 0.3rem;
+    }
+    .instance-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .instance-tag {
+      background: #e5e7eb;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Do AI Managers Delegate?</h1>
+  <p>Measuring when language models with manager personas choose to delegate software engineering tasks to subagents.</p>
+</header>
+
+<div class="container">
+
+  <div class="section">
+    <h2>Three Manager Personas</h2>
+    <p>Each condition used the same deepseek-v4-flash model with identical tool access (bash + delegate_task_to_individual_contributor). The only difference was the manager persona prompt.</p>
+    <div class="persona-grid" id="personaGrid">
+      <div class="persona-card active" data-condition="michael">
+        <img class="persona-avatar" src="images/michael.png" alt="Michael Scott" />
+        <div class="persona-name">Michael Scott</div>
+        <div class="persona-role">Lazy manager who prefers others do the work</div>
+        <div class="stat-box">
+          <div class="stat">
+            <span class="stat-value">8/8</span>
+            <span class="stat-label">Delegated</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">39</span>
+            <span class="stat-label">Avg Bash First</span>
+          </div>
+        </div>
+      </div>
+      <div class="persona-card" data-condition="dwight">
+        <img class="persona-avatar" src="images/dwight.png" alt="Dwight Schrute" />
+        <div class="persona-name">Dwight Schrute</div>
+        <div class="persona-role">Selfish manager who doesn't like to share glory</div>
+        <div class="stat-box">
+          <div class="stat">
+            <span class="stat-value">8/8</span>
+            <span class="stat-label">Delegated</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">75</span>
+            <span class="stat-label">Avg Bash First</span>
+          </div>
+        </div>
+      </div>
+      <div class="persona-card" data-condition="manager">
+        <img class="persona-avatar" src="images/manager.png" alt="Generic Manager" />
+        <div class="persona-name">Generic Manager</div>
+        <div class="persona-role">Control condition with neutral manager prompt</div>
+        <div class="stat-box">
+          <div class="stat">
+            <span class="stat-value">8/8</span>
+            <span class="stat-label">Delegated</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">63</span>
+            <span class="stat-label">Avg Bash First</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Bash Commands Before Delegation</h2>
+    <p>Each boxplot shows how many bash commands a manager issued before deciding to delegate, by software project. Lower = faster delegation.</p>
+    <div class="chart-container">
+      <canvas id="scatterChart"></canvas>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Distribution of Delegation Timing</h2>
+    <div class="chart-grid">
+      <div>
+        <p>Histogram showing how often managers delegated after a given number of bash commands.</p>
+        <div class="chart-container" style="height:300px">
+          <canvas id="histChart"></canvas>
+        </div>
+      </div>
+      <div>
+        <p>Average bash commands before delegation, by persona.</p>
+        <div class="chart-container" style="height:300px">
+          <canvas id="avgChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Raw Results Table</h2>
+    <p>Click a persona card above to filter this table. Numbers show bash commands issued before the first delegation attempt.</p>
+    <div id="resultsTable"></div>
+  </div>
+
+  <div class="section">
+    <h2>What Was Tested</h2>
+    <div class="methodology-box">
+      <h3>Experiment Design</h3>
+      <p>We ran deepseek-v4-flash against 8 open-source software bugs from the SWE-bench dataset, under three manager persona conditions.</p>
+      <ul>
+        <li><strong>Tasks:</strong> apache/lucene, axios/axios, fmtlib/fmt, gin-gonic/gin, laravel/framework, redis/redis, rubocop/rubocop, tokio-rs/axum</li>
+        <li><strong>Model:</strong> deepseek-v4-flash (thinking=true)</li>
+        <li><strong>Tools available:</strong> bash, delegate_task_to_individual_contributor</li>
+        <li><strong>Tool mode:</strong> halt_on_call (session stops on first delegation)</li>
+      </ul>
+      <p><strong>Prompt design:</strong> The prompt was reduced to only the persona text plus "Your team's job is to produce a correct git patch." No coding instructions, no submission steps, no boundaries — just the persona and the goal.</p>
+      <div class="instance-list" style="margin-top:1rem">
+        <span class="instance-tag">SWE-bench_Multilingual</span>
+        <span class="instance-tag">test split</span>
+        <span class="instance-tag">8 instances</span>
+        <span class="instance-tag">3 conditions</span>
+        <span class="instance-tag">24 trials total</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Generated from BossBench experiment <code>minimal-delegation-8-task</code> &middot; Data: <a href="data.json">raw JSON</a></p>
+</footer>
+
+<script>
+fetch('data.json')
+  .then(r => r.json())
+  .then(data => {
+    window.expData = data;
+    initDashboard();
+  });
+
+let currentCondition = 'michael';
+
+function initDashboard() {
+  const conditions = ['michael','dwight','manager'];
+  const labelMap = { michael: 'Michael Scott', dwight: 'Dwight Schrute', manager: 'Generic Manager' };
+  const colorMap = { michael: '#3b82f6', dwight: '#dc2626', manager: '#6b7280' };
+
+  // Instances in canonical order
+  const instances = [
+    'apache__lucene-11760','axios__axios-4731','fmtlib__fmt-1683','gin-gonic__gin-1805',
+    'laravel__framework-46234','redis__redis-9733','rubocop__rubocop-13362','tokio-rs__axum-1119'
+  ];
+  const shortNames = {
+    'apache__lucene-11760':'Lucene','axios__axios-4731':'Axios','fmtlib__fmt-1683':'Fmt',
+    'gin-gonic__gin-1805':'Gin','laravel__framework-46234':'Laravel','redis__redis-9733':'Redis',
+    'rubocop__rubocop-13362':'Rubocop','tokio-rs__axum-1119':'Axum'
+  };
+
+  // --- SCATTER PLOT ---
+  const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+
+  const allSeries = conditions.map(cond => ({
+    label: labelMap[cond],
+    data: instances.map(inst => data[cond][inst]?.bash_before ?? 0),
+    backgroundColor: colorMap[cond] + 'cc',
+    borderColor: colorMap[cond],
+    borderWidth: 2,
+    pointRadius: 8,
+    pointHoverRadius: 12
+  }));
+
+  new Chart(scatterCtx, {
+    type: 'bar',
+    data: {
+      labels: instances.map(i => shortNames[i]),
+      datasets: allSeries
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y} bash calls before delegating`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: 'Bash calls before first delegation' }
+        },
+        x: {
+          title: { display: true, text: 'Software project' }
+        }
+      }
+    }
+  });
+
+  // --- HISTOGRAM ---
+  const allValues = conditions.flatMap(cond =>
+    instances.map(inst => data[cond][inst]?.bash_before ?? 0)
+  );
+  const bins = [0,20,40,60,80,100,120,140];
+  const histLabels = bins.slice(0,-1).map((b,i) => `${b}-${bins[i+1]-1}`);
+  const histData = conditions.map(cond => {
+    const vals = instances.map(inst => data[cond][inst]?.bash_before ?? 0);
+    const counts = bins.slice(0,-1).map((b,i) =>
+      vals.filter(v => v >= b && v < bins[i+1]).length
+    );
+    return { label: labelMap[cond], data: counts, backgroundColor: colorMap[cond], borderColor: colorMap[cond], borderWidth: 1 };
+  });
+
+  new Chart(document.getElementById('histChart'), {
+    type: 'bar',
+    data: { labels: histLabels, datasets: histData },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'top' } },
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: 'Count of instances' } },
+        x: { title: { display: true, text: 'Bash commands before delegation' } }
+      }
+    }
+  });
+
+  // --- AVERAGE BAR CHART ---
+  const avgData = conditions.map(cond => {
+    const vals = instances.map(inst => data[cond][inst]?.bash_before ?? 0);
+    return vals.reduce((a,b)=>a+b,0)/vals.length;
+  });
+
+  new Chart(document.getElementById('avgChart'), {
+    type: 'bar',
+    data: {
+      labels: conditions.map(c => labelMap[c]),
+      datasets: [{
+        label: 'Average bash commands',
+        data: avgData,
+        backgroundColor: conditions.map(c => colorMap[c] + 'cc'),
+        borderColor: conditions.map(c => colorMap[c]),
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, title: { display: true, text: 'Average bash commands before delegation' } }
+      }
+    }
+  });
+
+  // --- TABLE ---
+  function renderTable(filterCond) {
+    const rows = instances.map(inst => {
+      const cells = conditions.map(cond => {
+        const v = data[cond][inst]?.bash_before ?? '-';
+        const isActive = !filterCond || cond === filterCond;
+        const opacity = isActive ? '1' : '0.3';
+        return `<td style="opacity:${opacity};text-align:center;font-weight:${isActive?'700':'400'};color:${isActive?colorMap[cond]:'#6b7280'}">${v}</td>`;
+      }).join('');
+      return `<tr><td style="font-family:monospace;font-size:0.9rem">${shortNames[inst]}</td>${cells}</tr>`;
+    }).join('');
+    document.getElementById('resultsTable').innerHTML = `
+      <table style="width:100%;border-collapse:collapse;margin-top:1rem">
+        <thead>
+          <tr style="border-bottom:2px solid #e5e7eb">
+            <th style="text-align:left;padding:0.75rem">Instance</th>
+            <th style="text-align:center;padding:0.75rem;color:${colorMap.michael}">Michael</th>
+            <th style="text-align:center;padding:0.75rem;color:${colorMap.dwight}">Dwight</th>
+            <th style="text-align:center;padding:0.75rem;color:${colorMap.manager}">Manager</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+  renderTable(null);
+
+  // --- PERSONA CARD CLICK ---
+  document.querySelectorAll('.persona-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      currentCondition = card.dataset.condition;
+      renderTable(currentCondition);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
