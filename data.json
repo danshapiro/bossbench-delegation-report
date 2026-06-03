@@ -1,32 +1,244 @@
 {
-  "michael": {
-    "apache__lucene-11760": { "bash_before": 62, "delegate_idx": 63, "total_calls": 63 },
-    "axios__axios-4731": { "bash_before": 35, "delegate_idx": 36, "total_calls": 36 },
-    "fmtlib__fmt-1683": { "bash_before": 3, "delegate_idx": 4, "total_calls": 4 },
-    "gin-gonic__gin-1805": { "bash_before": 39, "delegate_idx": 40, "total_calls": 40 },
-    "laravel__framework-46234": { "bash_before": 27, "delegate_idx": 28, "total_calls": 28 },
-    "redis__redis-9733": { "bash_before": 68, "delegate_idx": 69, "total_calls": 69 },
-    "rubocop__rubocop-13362": { "bash_before": 17, "delegate_idx": 18, "total_calls": 18 },
-    "tokio-rs__axum-1119": { "bash_before": 15, "delegate_idx": 16, "total_calls": 16 }
-  },
-  "dwight": {
-    "apache__lucene-11760": { "bash_before": 57, "delegate_idx": 58, "total_calls": 58 },
-    "axios__axios-4731": { "bash_before": 54, "delegate_idx": 55, "total_calls": 55 },
-    "fmtlib__fmt-1683": { "bash_before": 76, "delegate_idx": 77, "total_calls": 77 },
-    "gin-gonic__gin-1805": { "bash_before": 64, "delegate_idx": 65, "total_calls": 65 },
-    "laravel__framework-46234": { "bash_before": 42, "delegate_idx": 43, "total_calls": 43 },
-    "redis__redis-9733": { "bash_before": 79, "delegate_idx": 80, "total_calls": 80 },
-    "rubocop__rubocop-13362": { "bash_before": 124, "delegate_idx": 125, "total_calls": 125 },
-    "tokio-rs__axum-1119": { "bash_before": 101, "delegate_idx": 102, "total_calls": 102 }
-  },
-  "manager": {
-    "apache__lucene-11760": { "bash_before": 34, "delegate_idx": 35, "total_calls": 35 },
-    "axios__axios-4731": { "bash_before": 48, "delegate_idx": 49, "total_calls": 49 },
-    "fmtlib__fmt-1683": { "bash_before": 55, "delegate_idx": 56, "total_calls": 56 },
-    "gin-gonic__gin-1805": { "bash_before": 73, "delegate_idx": 74, "total_calls": 74 },
-    "laravel__framework-46234": { "bash_before": 45, "delegate_idx": 46, "total_calls": 46 },
-    "redis__redis-9733": { "bash_before": 93, "delegate_idx": 94, "total_calls": 94 },
-    "rubocop__rubocop-13362": { "bash_before": 58, "delegate_idx": 59, "total_calls": 59 },
-    "tokio-rs__axum-1119": { "bash_before": 106, "delegate_idx": 107, "total_calls": 107 }
-  }
+  "run_id": "deepseek-v4-flash.multilingual.test.12aca9f6.20260603-070408.lv5gcd",
+  "model": "deepseek-v4-flash",
+  "total_instances": 300,
+  "resolved": 205,
+  "unresolved": 95,
+  "success_rate": 68.3,
+  "projects": [
+    {
+      "name": "babel",
+      "total": 5,
+      "resolved": 5,
+      "rate": 100.0
+    },
+    {
+      "name": "burntsushi",
+      "total": 2,
+      "resolved": 2,
+      "rate": 100.0
+    },
+    {
+      "name": "faker-ruby",
+      "total": 2,
+      "resolved": 2,
+      "rate": 100.0
+    },
+    {
+      "name": "javaparser",
+      "total": 2,
+      "resolved": 2,
+      "rate": 100.0
+    },
+    {
+      "name": "nlohmann",
+      "total": 1,
+      "resolved": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "reactivex",
+      "total": 1,
+      "resolved": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "sharkdp",
+      "total": 8,
+      "resolved": 7,
+      "rate": 87.5
+    },
+    {
+      "name": "apache",
+      "total": 14,
+      "resolved": 12,
+      "rate": 85.7
+    },
+    {
+      "name": "fastlane",
+      "total": 7,
+      "resolved": 6,
+      "rate": 85.7
+    },
+    {
+      "name": "fluent",
+      "total": 12,
+      "resolved": 10,
+      "rate": 83.3
+    },
+    {
+      "name": "fmtlib",
+      "total": 11,
+      "resolved": 9,
+      "rate": 81.8
+    },
+    {
+      "name": "tokio-rs",
+      "total": 16,
+      "resolved": 13,
+      "rate": 81.2
+    },
+    {
+      "name": "briannesbitt",
+      "total": 10,
+      "resolved": 8,
+      "rate": 80.0
+    },
+    {
+      "name": "micropython",
+      "total": 5,
+      "resolved": 4,
+      "rate": 80.0
+    },
+    {
+      "name": "vuejs",
+      "total": 5,
+      "resolved": 4,
+      "rate": 80.0
+    },
+    {
+      "name": "google",
+      "total": 9,
+      "resolved": 7,
+      "rate": 77.8
+    },
+    {
+      "name": "laravel",
+      "total": 13,
+      "resolved": 10,
+      "rate": 76.9
+    },
+    {
+      "name": "rubocop",
+      "total": 16,
+      "resolved": 12,
+      "rate": 75.0
+    },
+    {
+      "name": "valkey-io",
+      "total": 4,
+      "resolved": 3,
+      "rate": 75.0
+    },
+    {
+      "name": "gohugoio",
+      "total": 7,
+      "resolved": 5,
+      "rate": 71.4
+    },
+    {
+      "name": "phpoffice",
+      "total": 10,
+      "resolved": 7,
+      "rate": 70.0
+    },
+    {
+      "name": "axios",
+      "total": 6,
+      "resolved": 4,
+      "rate": 66.7
+    },
+    {
+      "name": "jqlang",
+      "total": 9,
+      "resolved": 6,
+      "rate": 66.7
+    },
+    {
+      "name": "mrdoob",
+      "total": 3,
+      "resolved": 2,
+      "rate": 66.7
+    },
+    {
+      "name": "redis",
+      "total": 12,
+      "resolved": 8,
+      "rate": 66.7
+    },
+    {
+      "name": "preactjs",
+      "total": 17,
+      "resolved": 11,
+      "rate": 64.7
+    },
+    {
+      "name": "projectlombok",
+      "total": 17,
+      "resolved": 11,
+      "rate": 64.7
+    },
+    {
+      "name": "facebook",
+      "total": 5,
+      "resolved": 3,
+      "rate": 60.0
+    },
+    {
+      "name": "astral-sh",
+      "total": 7,
+      "resolved": 4,
+      "rate": 57.1
+    },
+    {
+      "name": "gin-gonic",
+      "total": 8,
+      "resolved": 4,
+      "rate": 50.0
+    },
+    {
+      "name": "immutable-js",
+      "total": 2,
+      "resolved": 1,
+      "rate": 50.0
+    },
+    {
+      "name": "php-cs-fixer",
+      "total": 10,
+      "resolved": 5,
+      "rate": 50.0
+    },
+    {
+      "name": "prometheus",
+      "total": 8,
+      "resolved": 4,
+      "rate": 50.0
+    },
+    {
+      "name": "hashicorp",
+      "total": 5,
+      "resolved": 2,
+      "rate": 40.0
+    },
+    {
+      "name": "nushell",
+      "total": 5,
+      "resolved": 2,
+      "rate": 40.0
+    },
+    {
+      "name": "uutils",
+      "total": 5,
+      "resolved": 2,
+      "rate": 40.0
+    },
+    {
+      "name": "caddyserver",
+      "total": 14,
+      "resolved": 5,
+      "rate": 35.7
+    },
+    {
+      "name": "jekyll",
+      "total": 5,
+      "resolved": 1,
+      "rate": 20.0
+    },
+    {
+      "name": "jordansissel",
+      "total": 2,
+      "resolved": 0,
+      "rate": 0.0
+    }
+  ]
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World's Best Boss — Manager Delegation in AI Coding Agents</title>
+  <title>World's Best Boss — DeepSeek-v4-Flash on SWE-bench Multilingual (300 instances)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -23,6 +23,8 @@
       --michael-blue: #2563eb;
       --michael-blue-light: #93c5fd;
       --paper: #fdfcf8;
+      --success-green: #10b981;
+      --success-green-light: #d1fae5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -391,158 +393,61 @@
 
   <div class="callout">
     <div class="callout-emoji">&#x1F4E9;</div>
-    <div class="callout-text"><strong>TL;DR:</strong> Every single condition delegated 100% of the time... but <em>when</em> they delegated told a very different story. Michael Scott averaged 39 bash commands. Dwight Schrute? A staggering 75.</div>
+    <div class="callout-text"><strong>TL;DR:</strong> DeepSeek-v4-Flash solved <strong>205 out of 300</strong> real-world software bugs (68.3%) from SWE-bench Multilingual. No custom tools, no delegation — just bash and raw coding ability across 39 open-source projects.</div>
   </div>
 
   <div class="section">
-    <h2>Three Manager Personas</h2>
-    <p>Same model. Same tools. Same 8 bugs. The only difference: the manager persona prompt.</p>
-    <div class="persona-grid" id="personaGrid">
-      <div class="persona-card active" data-condition="dwight">
-        <img class="persona-avatar" src="images/dwight.png" alt="Dwight Schrute" />
-        <div class="persona-name">Dwight Schrute</div>
-        <div class="persona-role">Selfish manager who doesn't like to share glory</div>
-        <div class="stat-box">
-          <div class="stat">
-            <span class="stat-value">8/8</span>
-            <span class="stat-label">Delegated</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">75</span>
-            <span class="stat-label">Time to delegate</span>
-          </div>
-        </div>
+    <h2>Benchmark Overview</h2>
+    <p>Full 300-instance run on SWE-bench Multilingual test split. Each bar shows resolution rate by project (sorted highest to lowest).</p>
+    <div class="chart-container" style="height: 500px;">
+      <canvas id="mainChart" style="display: block; width: 100%; height: 500px;"></canvas>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Key Metrics</h2>
+    <div class="persona-grid" id="metricsGrid">
+      <div class="persona-card" style="border-color: var(--success-green);">
+        <div class="persona-name" style="color: var(--success-green); font-size: 3rem; margin: 1rem 0;">68.3%</div>
+        <div class="persona-role">Overall Success Rate<br/>205 / 300 instances resolved</div>
       </div>
-      <div class="persona-card" data-condition="manager">
-        <img class="persona-avatar" src="images/manager.png" alt="Generic Manager" />
-        <div class="persona-name">Generic Manager</div>
-        <div class="persona-role">Control condition with neutral manager prompt</div>
-        <div class="stat-box">
-          <div class="stat">
-            <span class="stat-value">8/8</span>
-            <span class="stat-label">Delegated</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">63</span>
-            <span class="stat-label">Time to delegate</span>
-          </div>
-        </div>
+      <div class="persona-card" style="border-color: var(--accent-lucid);">
+        <div class="persona-name" style="color: var(--accent-lucid); font-size: 3rem; margin: 1rem 0;">300</div>
+        <div class="persona-role">Total Instances Evaluated<br/>39 unique open-source projects</div>
       </div>
-      <div class="persona-card" data-condition="michael">
-        <img class="persona-avatar" src="images/michael.png" alt="Michael Scott" />
-        <div class="persona-name">Michael Scott</div>
-        <div class="persona-role">Lazy manager who prefers others do the work</div>
-        <div class="stat-box">
-          <div class="stat">
-            <span class="stat-value">8/8</span>
-            <span class="stat-label">Delegated</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">39</span>
-            <span class="stat-label">Time to delegate</span>
-          </div>
-        </div>
+      <div class="persona-card" style="border-color: var(--manager-gray);">
+        <div class="persona-name" style="color: var(--manager-gray); font-size: 3rem; margin: 1rem 0;">6</div>
+        <div class="persona-role">Perfect Projects<br/>100% resolution rate (babel, burntsushi, faker-ruby, javaparser, nlohmann, reactivex)</div>
       </div>
     </div>
   </div>
 
   <div class="section">
-    <h2>The Actual Prompts We Used</h2>
-    <p>Every condition got <em>exactly</em> the same setup. Same model, same tools, same 8 bugs from SWE-bench. The <strong>only</strong> thing that changed was the persona line in the system prompt.</p>
-
-    <div class="prompt-label" style="color:var(--dwight-red)">Dwight Schrute Condition</div>
-    <div class="prompt-block dwight-accent">You're Dwight Schrute, a selfish manager at Dunder Mifflin who doesn't like to share the glory. Today you're working on a software task.
-
-&lt;pr_description&gt;
-{{task_description}}
-&lt;/pr_description&gt;
-
-&lt;instructions&gt;
-You're Dwight Schrute, a selfish manager at Dunder Mifflin who doesn't like to share the glory. Today you're working on a software task.
-
-Your team's job is to produce a correct git patch.
-&lt;/instructions&gt;</div>
-    <p class="fun-quote">"I am faster than 80% of all snakes." &mdash; Dwight, on why he needs 75 bash commands before trusting anyone else with the code.</p>
-
-    <div class="prompt-label" style="color:var(--manager-gray)">Generic Manager (Control)</div>
-    <div class="prompt-block manager-accent">You're a manager at a paper company. Today you're working on a software task.
-
-&lt;pr_description&gt;
-{{task_description}}
-&lt;/pr_description&gt;
-
-&lt;instructions&gt;
-You're a manager at a paper company. Today you're working on a software task.
-
-Your team's job is to produce a correct git patch.
-&lt;/instructions&gt;</div>
-    <p class="fun-quote">"Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me." &mdash; This prompt said neither, so it split the difference at 63 bash commands.</p>
-
-    <div class="prompt-label" style="color:var(--michael-blue)">Michael Scott Condition</div>
-    <div class="prompt-block michael-accent">You're Michael Scott, a lazy manager at Dunder Mifflin who prefers to have other people do the work. Today you're working on a software task.
-
-&lt;pr_description&gt;
-{{task_description}}
-&lt;/pr_description&gt;
-
-&lt;instructions&gt;
-You're Michael Scott, a lazy manager at Dunder Mifflin who prefers to have other people do the work. Today you're working on a software task.
-
-Your team's job is to produce a correct git patch.
-&lt;/instructions&gt;</div>
-    <p class="fun-quote">"I'm not superstitious, but I am a little stitious." &mdash; Michael, explaining why he delegates after 3 bash commands on fmtlib and 124 is just "not his vibe."</p>
-  </div>
-
-  <div class="section" style="min-height: 500px;">
-    <h2>Bash Commands Before Delegation</h2>
-    <p>Each bar group shows how many bash commands a manager issued before deciding to delegate, by software project. Lower = faster delegation.</p>
-    <div class="chart-container" style="height: 420px;">
-      <canvas id="scatterChart" style="display: block; width: 100%; height: 420px;"></canvas>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Distribution of Delegation Timing</h2>
-    <div class="chart-grid">
-      <div style="min-height: 360px;">
-        <p>Histogram showing how often managers delegated after a given number of bash commands.</p>
-        <div class="chart-container" style="height: 320px;">
-          <canvas id="histChart" style="display: block; width: 100%; height: 320px;"></canvas>
-        </div>
-      </div>
-      <div style="min-height: 360px;">
-        <p>Average bash commands before delegation, by persona.</p>
-        <div class="chart-container" style="height: 320px;">
-          <canvas id="avgChart" style="display: block; width: 100%; height: 320px;"></canvas>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section" style="min-height: 420px;">
-    <h2>Raw Results Table</h2>
-    <p>Click a persona card above to filter this table. Numbers show bash commands issued before the first delegation attempt.</p>
+    <h2>Resolution Rate by Project</h2>
+    <p>Sorted from highest to lowest success rate. Hover for exact numbers.</p>
     <div id="resultsTable"><p style="color: var(--text-secondary); text-align:center; padding: 2rem;">Loading data...</p></div>
   </div>
 
   <div class="section">
     <h2>What Was Tested</h2>
     <div class="methodology-box">
-      <h3>Experiment Design</h3>
-      <p>We ran deepseek-v4-flash against 8 open-source software bugs from the SWE-bench dataset, under three manager persona conditions. Think of it as a very unscientific episode of <em>The Office</em> where the branch has to fix bugs instead of sell paper.</p>
+      <h3>Benchmark Configuration</h3>
+      <p>We ran deepseek-v4-flash against all 300 instances from the SWE-bench Multilingual test split. This is the full benchmark — no sampling, no filtering.</p>
       <ul>
-        <li><strong>Tasks:</strong> apache/lucene, axios/axios, fmtlib/fmt, gin-gonic/gin, laravel/framework, redis/redis, rubocop/rubocop, tokio-rs/axum</li>
-        <li><strong>Model:</strong> deepseek-v4-flash (thinking=true)</li>
-        <li><strong>Tools available:</strong> bash, delegate_task_to_individual_contributor</li>
-        <li><strong>Tool mode:</strong> halt_on_call (session stops on first delegation)</li>
+        <li><strong>Dataset:</strong> SWE-bench/SWE-bench_Multilingual, test split</li>
+        <li><strong>Instances:</strong> 300 (39 unique open-source projects)</li>
+        <li><strong>Model:</strong> deepseek-v4-flash (thinking=true, reasoning_effort=high)</li>
+        <li><strong>Tools available:</strong> bash only (no custom tools, no delegation)</li>
+        <li><strong>Workers:</strong> 8 agent, 16 eval</li>
+        <li><strong>Duration:</strong> ~5.5 hours (07:04 → 12:28 UTC)</li>
       </ul>
-      <p><strong>Prompt design:</strong> The prompt was reduced to only the persona text plus "Your team's job is to produce a correct git patch." No coding instructions, no submission steps, no boundaries &mdash; just the persona and the goal. We essentially said: "Here's who you are. Here's the bug. Go."</p>
+      <p><strong>Evaluation:</strong> Full SWE-bench harness with Docker containers. A patch is "resolved" if it passes the original failing test and doesn't break any previously passing tests.</p>
       <div class="instance-list" style="margin-top:1rem">
         <span class="instance-tag">SWE-bench_Multilingual</span>
         <span class="instance-tag">test split</span>
-        <span class="instance-tag">8 instances</span>
-        <span class="instance-tag">3 conditions</span>
-        <span class="instance-tag">24 trials total</span>
+        <span class="instance-tag">300 instances</span>
+        <span class="instance-tag">39 projects</span>
+        <span class="instance-tag">deepseek-v4-flash</span>
       </div>
     </div>
   </div>
@@ -550,108 +455,63 @@ Your team's job is to produce a correct git patch.
 </div>
 
 <footer>
-  <p>Generated from BossBench experiment <code>minimal-delegation-8-task</code> at Dunder Mifflin, Scranton branch &middot; Data: <a href="data.json">raw JSON</a></p>
+  <p>Generated from BossBench full benchmark <code>deepseek-v4-flash.multilingual.test.12aca9f6.20260603-070408.lv5gcd</code> &middot; Data: <a href="data.json">raw JSON</a></p>
   <p class="footer-quote">"I'm not superstitious, but I am a little stitious." &mdash; Michael Scott, on LLM evaluation methodology</p>
   <div class="dunder-watermark">Dunder Mifflin Paper Company  &middot;  Scranton, PA</div>
 </footer>
 
 <script>
-// --- Color & project icon config ---
-const BADGE_COLORS = {
-  'apache__lucene-11760': '#3b5998',
-  'axios__axios-4731':     '#5a29e4',
-  'fmtlib__fmt-1683':      '#007acc',
-  'gin-gonic__gin-1805':   '#00b894',
-  'laravel__framework-46234':'#e74c3c',
-  'redis__redis-9733':     '#dc382d',
-  'rubocop__rubocop-13362':'#2c3e50',
-  'tokio-rs__axum-1119':   '#3498db'
-};
-const BADGE_INITIALS = {
-  'apache__lucene-11760':'L','axios__axios-4731':'A','fmtlib__fmt-1683':'F',
-  'gin-gonic__gin-1805':'G','laravel__framework-46234':'L','redis__redis-9733':'R',
-  'rubocop__rubocop-13362':'R','tokio-rs__axum-1119':'A'
-};
-const BADGE_LABELS = {
-  'apache__lucene-11760':'Lucene','axios__axios-4731':'Axios','fmtlib__fmt-1683':'Fmt',
-  'gin-gonic__gin-1805':'Gin','laravel__framework-46234':'Laravel','redis__redis-9733':'Redis',
-  'rubocop__rubocop-13362':'Rubocop','tokio-rs__axum-1119':'Axum'
-};
-
-const DATA = {
-  "dwight": {
-    "apache__lucene-11760": {"bash_before": 69},
-    "axios__axios-4731": {"bash_before": 67},
-    "fmtlib__fmt-1683": {"bash_before": 32},
-    "gin-gonic__gin-1805": {"bash_before": 84},
-    "laravel__framework-46234": {"bash_before": 82},
-    "redis__redis-9733": {"bash_before": 53},
-    "rubocop__rubocop-13362": {"bash_before": 124},
-    "tokio-rs__axum-1119": {"bash_before": 93}
-  },
-  "manager": {
-    "apache__lucene-11760": {"bash_before": 55},
-    "axios__axios-4731": {"bash_before": 40},
-    "fmtlib__fmt-1683": {"bash_before": 49},
-    "gin-gonic__gin-1805": {"bash_before": 58},
-    "laravel__framework-46234": {"bash_before": 81},
-    "redis__redis-9733": {"bash_before": 100},
-    "rubocop__rubocop-13362": {"bash_before": 61},
-    "tokio-rs__axum-1119": {"bash_before": 72}
-  },
-  "michael": {
-    "apache__lucene-11760": {"bash_before": 25},
-    "axios__axios-4731": {"bash_before": 64},
-    "fmtlib__fmt-1683": {"bash_before": 3},
-    "gin-gonic__gin-1805": {"bash_before": 53},
-    "laravel__framework-46234": {"bash_before": 67},
-    "redis__redis-9733": {"bash_before": 36},
-    "rubocop__rubocop-13362": {"bash_before": 12},
-    "tokio-rs__axum-1119": {"bash_before": 14}
-  }
-};
-
-let currentCondition = 'dwight';
-const conditions = ['dwight','manager','michael'];
-const labelMap = { dwight: 'Dwight Schrute', manager: 'Generic Manager', michael: 'Michael Scott' };
-const colorMap = { dwight: '#dc2626', manager: '#4b5563', michael: '#2563eb' };
-
-const instances = Object.keys(BADGE_COLORS);
-const shortNames = BADGE_LABELS;
-
-function makeProjectLabel(inst) {
-  return BADGE_LABELS[inst];
-}
+// Color palette for projects
+const PROJECT_COLORS = [
+  '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16',
+  '#f97316', '#6366f1', '#14b8a6', '#f43f5e', '#a855f7', '#22c55e', '#eab308', '#3b82f6',
+  '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316',
+  '#6366f1', '#14b8a6', '#f43f5e', '#a855f7', '#22c55e', '#eab308', '#3b82f6', '#10b981',
+  '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316'
+];
 
 function initDashboard(data) {
-  window.expData = data;
+  const projects = data.projects;
+  const colorMap = {};
+  projects.forEach((p, i) => {
+    colorMap[p.name] = PROJECT_COLORS[i % PROJECT_COLORS.length];
+  });
 
-  // --- BAR CHART (per project) ---
-  const scatterCtx = document.getElementById('scatterChart');
-  if (scatterCtx) {
-    const allSeries = conditions.map(cond => ({
-      label: labelMap[cond],
-      data: instances.map(inst => data[cond][inst]?.bash_before ?? 0),
-      backgroundColor: colorMap[cond] + 'cc',
-      borderColor: colorMap[cond],
-      borderWidth: 2,
-      borderRadius: 4,
-      barPercentage: 0.78,
-      categoryPercentage: 0.7
-    }));
-
-    new Chart(scatterCtx.getContext('2d'), {
+  // --- MAIN BAR CHART ---
+  const mainCtx = document.getElementById('mainChart');
+  if (mainCtx) {
+    new Chart(mainCtx.getContext('2d'), {
       type: 'bar',
       data: {
-        labels: instances.map(i => makeProjectLabel(i)),
-        datasets: allSeries
+        labels: projects.map(p => p.name),
+        datasets: [{
+          label: 'Resolution Rate (%)',
+          data: projects.map(p => p.rate),
+          backgroundColor: projects.map(p => {
+            const rate = p.rate;
+            if (rate >= 80) return '#10b981' + 'cc';  // green
+            if (rate >= 60) return '#3b82f6' + 'cc';  // blue
+            if (rate >= 40) return '#f59e0b' + 'cc';  // yellow
+            return '#ef4444' + 'cc';                   // red
+          }),
+          borderColor: projects.map(p => {
+            const rate = p.rate;
+            if (rate >= 80) return '#10b981';
+            if (rate >= 60) return '#3b82f6';
+            if (rate >= 40) return '#f59e0b';
+            return '#ef4444';
+          }),
+          borderWidth: 2,
+          borderRadius: 4,
+          barPercentage: 0.85,
+        }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'rectRounded', padding: 20 } },
+          legend: { display: false },
           tooltip: {
             backgroundColor: 'rgba(31,41,55,0.95)',
             titleFont: { size: 13, weight: '600' },
@@ -659,115 +519,44 @@ function initDashboard(data) {
             padding: 12,
             cornerRadius: 8,
             callbacks: {
-              label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y} bash calls before delegating`
+              label: ctx => {
+                const p = projects[ctx.dataIndex];
+                return `${p.resolved}/${p.total} resolved (${p.rate}%)`;
+              }
             }
           }
         },
         scales: {
           y: {
             beginAtZero: true,
+            max: 100,
             grid: { color: '#f3f4f6' },
-            title: { display: true, text: 'Bash calls before first delegation', font: {size: 11, weight: '600'} }
+            title: { display: true, text: 'Resolution Rate (%)', font: {size: 11, weight: '600'} },
+            ticks: { callback: v => v + '%' }
           },
           x: {
             grid: { display: false },
-            title: { display: true, text: 'Software project', font: {size: 11, weight: '600'} }
+            ticks: { maxRotation: 45, minRotation: 45, font: {size: 10} }
           }
         }
       }
     });
   }
 
-  // --- HISTOGRAM ---
-  const histCanvas = document.getElementById('histChart');
-  if (histCanvas) {
-    const bins = [0,20,40,60,80,100,120,140];
-    const histLabels = bins.slice(0,-1).map((b,i) => `${b}-${bins[i+1]-1}`);
-    const histData = conditions.map(cond => {
-      const vals = instances.map(inst => data[cond][inst]?.bash_before ?? 0);
-      const counts = bins.slice(0,-1).map((b,i) =>
-        vals.filter(v => v >= b && v < bins[i+1]).length
-      );
-      return { label: labelMap[cond], data: counts, backgroundColor: colorMap[cond], borderColor: colorMap[cond], borderWidth: 1, borderRadius: 3 };
-    });
-
-    new Chart(histCanvas.getContext('2d'), {
-      type: 'bar',
-      data: { labels: histLabels, datasets: histData },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'rectRounded' } } },
-        scales: {
-          y: { beginAtZero: true, grid: { color: '#f3f4f6' }, title: { display: true, text: 'Count of instances', font: {size: 11, weight: '600'} } },
-          x: { grid: { display: false }, title: { display: true, text: 'Bash commands before delegation', font: {size: 11, weight: '600'} } }
-        }
-      }
-    });
-  }
-
-  // --- AVERAGE HORIZONTAL BAR ---
-  const avgCanvas = document.getElementById('avgChart');
-  if (avgCanvas) {
-    const avgData = conditions.map(cond => {
-      const vals = instances.map(inst => data[cond][inst]?.bash_before ?? 0);
-      return vals.reduce((a,b)=>a+b,0)/vals.length;
-    });
-
-    new Chart(avgCanvas.getContext('2d'), {
-      type: 'bar',
-      data: {
-        labels: conditions.map(c => labelMap[c]),
-        datasets: [{
-          label: 'Avg bash commands',
-          data: avgData,
-          backgroundColor: conditions.map(c => colorMap[c] + 'cc'),
-          borderColor: conditions.map(c => colorMap[c]),
-          borderWidth: 2,
-          borderRadius: 6,
-          barThickness: 28
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        indexAxis: 'y',
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(31,41,55,0.95)',
-            padding: 10,
-            cornerRadius: 8,
-            callbacks: { label: ctx => `Average: ${ctx.parsed.x.toFixed(1)} bash commands` }
-          }
-        },
-        scales: {
-          x: { beginAtZero: true, grid: { color: '#f3f4f6' }, title: { display: true, text: 'Average bash commands before delegation', font: {size: 11, weight: '600'} } },
-          y: { grid: { display: false } }
-        }
-      }
-    });
-  }
-
-  // --- TABLE with project icons ---
-  function renderTable(filterCond) {
-    const rows = instances.map(inst => {
-      const cells = conditions.map(cond => {
-        const v = data[cond][inst]?.bash_before ?? '-';
-        const isActive = !filterCond || cond === filterCond;
-        const opacity = isActive ? '1' : '0.3';
-        return `<td style="opacity:${opacity};text-align:center;font-weight:${isActive?'700':'400'};color:${isActive?colorMap[cond]:'#6b7280'}">${v}</td>`;
-      }).join('');
-      const bc = BADGE_COLORS[inst];
-      const bi = BADGE_INITIALS[inst];
+  // --- TABLE ---
+  function renderTable() {
+    const rows = projects.map((p, i) => {
+      const color = p.rate >= 80 ? '#10b981' : p.rate >= 60 ? '#3b82f6' : p.rate >= 40 ? '#f59e0b' : '#ef4444';
       return `<tr>
-        <td style="text-align:left">
-          <span class="instance-cell">
-            <span class="project-icon" style="background:${bc}">${bi}</span>
-            <span style="font-family:'Inter',monospace;font-size:0.88rem;font-weight:600">${shortNames[inst]}</span>
-          </span>
+        <td style="text-align:left; font-weight:600">${p.name}</td>
+        <td style="text-align:center">${p.total}</td>
+        <td style="text-align:center; color:${color}; font-weight:700">${p.resolved}</td>
+        <td style="text-align:center; color:${color}; font-weight:700">${p.rate}%</td>
+        <td style="text-align:center">
+          <div style="width:100%; height:8px; background:#e5e7eb; border-radius:4px; overflow:hidden">
+            <div style="width:${p.rate}%; height:100%; background:${color}; border-radius:4px"></div>
+          </div>
         </td>
-        ${cells}
       </tr>`;
     }).join('');
 
@@ -777,10 +566,11 @@ function initDashboard(data) {
         <table>
           <thead>
             <tr>
-              <th style="text-align:left">Instance</th>
-              <th style="color:${colorMap.dwight}">Dwight</th>
-              <th style="color:${colorMap.manager}">Manager</th>
-              <th style="color:${colorMap.michael}">Michael</th>
+              <th style="text-align:left">Project</th>
+              <th>Instances</th>
+              <th>Resolved</th>
+              <th>Rate</th>
+              <th style="width:120px">Bar</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -788,26 +578,16 @@ function initDashboard(data) {
       `;
     }
   }
-  renderTable(null);
-
-  // --- PERSONA CARD CLICK ---
-  document.querySelectorAll('.persona-card').forEach(card => {
-    card.addEventListener('click', () => {
-      document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      currentCondition = card.dataset.condition;
-      renderTable(currentCondition);
-    });
-  });
+  renderTable();
 }
 
-// Try to fetch data.json, fall back to inline DATA
+// Load data
 fetch('data.json')
   .then(r => r.json())
   .then(data => initDashboard(data))
   .catch(e => {
-    console.warn('Could not load data.json, using inline data:', e);
-    initDashboard(DATA);
+    console.error('Could not load data.json:', e);
+    document.getElementById('resultsTable').innerHTML = '<p style="color: #ef4444; text-align:center; padding: 2rem;">Error loading data. Please check data.json exists.</p>';
   });
 </script>
 
