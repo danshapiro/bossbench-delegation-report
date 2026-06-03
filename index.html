@@ -3,264 +3,400 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manager Delegation in AI Coding Agents</title>
+  <title>World's Best Boss — Manager Delegation in AI Coding Agents</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
     :root {
-      --bg: #f4f6f8;
+      --bg: #f2f0eb;
       --card-bg: #ffffff;
       --text: #1f2937;
       --text-secondary: #6b7280;
-      --border: #e5e7eb;
+      --border: #d1cdc4;
       --accent-lucid: #3b82f6;
       --accent-dark: #1d4ed8;
+      --dwight-red: #b91c1c;
+      --dwight-red-light: #fca5a5;
+      --manager-gray: #4b5563;
+      --manager-gray-light: #d1d5db;
+      --michael-blue: #2563eb;
+      --michael-blue-light: #93c5fd;
+      --paper: #fdfcf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
+
+    /* HEADER: Paper company header + Dunder Mifflin */
     header {
-      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+      background: linear-gradient(160deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab7 100%);
       color: white;
-      padding: 4rem 2rem;
+      padding: 3rem 2rem 5rem;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 31px,
+          rgba(255,255,255,0.04) 31px,
+          rgba(255,255,255,0.04) 32px
+        );
+      pointer-events: none;
+    }
+    header::after {
+      content: 'DUNDER MIFFLIN  \1F4C4';
+      position: absolute;
+      bottom: 12px;
+      right: 20px;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 0.35rem 1.1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.25rem;
     }
     header h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
+      font-size: 2.8rem;
+      font-weight: 800;
       margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
     header p {
-      font-size: 1.15rem;
-      opacity: 0.9;
-      max-width: 600px;
+      font-size: 1.2rem;
+      opacity: 0.85;
+      max-width: 560px;
       margin: 0 auto;
+      font-weight: 400;
     }
+
+    /* CONTAINER & SECTIONS */
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 2rem;
+      padding: 0 2rem 2rem;
     }
     .section {
       background: var(--card-bg);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
       border: 1px solid var(--border);
+      position: relative;
     }
     .section h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
       color: var(--text);
+      font-weight: 700;
     }
+    .section > p:first-of-type { color: var(--text-secondary); margin-bottom: 1.2rem; }
+
+    /* CALLOUT */
+    .callout {
+      background: #fffef0;
+      border: 1px solid #f5e6a3;
+      border-radius: 12px;
+      padding: 1.1rem 1.5rem;
+      margin: -2.5rem 0 1.5rem;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .callout-emoji { font-size: 1.8rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+    .callout-text { font-size: 1rem; color: #422006; line-height: 1.5; }
+    .callout-text strong { color: #713f12; font-weight: 700; }
+
+    /* PERSONA CARDS */
     .persona-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      gap: 1.25rem;
+      margin-top: 1.2rem;
     }
     .persona-card {
-      background: var(--card-bg);
+      background: var(--paper);
       border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
+      border-radius: 14px;
+      padding: 1.75rem 1.5rem;
       text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
+      position: relative;
     }
     .persona-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.10);
     }
-    .persona-card.active {
-      border-color: var(--accent-lucid);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    .persona-card[data-condition="dwight"]:hover  { border-color: var(--dwight-red); }
+    .persona-card[data-condition="manager"]:hover { border-color: var(--manager-gray); }
+    .persona-card[data-condition="michael"]:hover { border-color: var(--michael-blue); }
+
+    /* Active states */
+    .persona-card[data-condition="dwight"].active {
+      border-color: var(--dwight-red);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12), 0 12px 32px rgba(185,28,28,0.10);
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+    }
+    .persona-card[data-condition="manager"].active {
+      border-color: var(--manager-gray);
+      box-shadow: 0 0 0 3px rgba(75, 85, 99, 0.12), 0 12px 32px rgba(75,85,99,0.10);
+      background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    }
+    .persona-card[data-condition="michael"].active {
+      border-color: var(--michael-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12), 0 12px 32px rgba(37,99,235,0.10);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
     }
     .persona-avatar {
-      width: 120px;
-      height: 120px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       object-fit: cover;
-      margin: 0 auto 1rem;
-      border: 4px solid var(--border);
+      margin: 0 auto 0.9rem;
+      border: 3px solid #e5e7eb;
       background: #f0f0f0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: border-color 0.2s;
     }
-    .persona-card.active .persona-avatar {
-      border-color: var(--accent-lucid);
-    }
+    .persona-card[data-condition="dwight"].active .persona-avatar { border-color: var(--dwight-red); }
+    .persona-card[data-condition="manager"].active .persona-avatar { border-color: var(--manager-gray); }
+    .persona-card[data-condition="michael"].active .persona-avatar { border-color: var(--michael-blue); }
     .persona-name {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.2rem;
     }
+    .persona-card[data-condition="dwight"]  .persona-name { color: var(--dwight-red); }
+    .persona-card[data-condition="manager"] .persona-name { color: var(--manager-gray); }
+    .persona-card[data-condition="michael"] .persona-name { color: var(--michael-blue); }
     .persona-role {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
+      min-height: 2.8em;
+      line-height: 1.4;
     }
     .stat-box {
       display: flex;
       justify-content: space-around;
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      border-top: 1px solid #e5e7eb;
     }
-    .stat {
-      text-align: center;
-    }
+    .stat { text-align: center; }
     .stat-value {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent-dark);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text);
       display: block;
+      letter-spacing: -0.02em;
     }
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       color: var(--text-secondary);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-top: 0.15rem;
     }
+
+    /* CHARTS */
     .chart-container {
       position: relative;
       min-height: 400px;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
     }
     .chart-grid {
       display: grid;
-      gap: 2rem;
+      gap: 1.5rem;
       align-items: start;
     }
     @media (min-width: 768px) {
       .chart-grid { grid-template-columns: 1fr 1fr; }
     }
+
+    /* PROMPT BLOCKS */
+    .prompt-block {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 0.8rem 0;
+      font-family: 'SF Mono', 'Fira Code', Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: #374151;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .prompt-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 1.5rem 0 0.3rem;
+    }
+    .dwight-accent  { border-left: 4px solid var(--dwight-red);  }
+    .manager-accent { border-left: 4px solid var(--manager-gray); }
+    .michael-accent { border-left: 4px solid var(--michael-blue); }
+    .fun-quote {
+      font-style: italic;
+      color: var(--text-secondary);
+      border-left: 3px solid #d1d5db;
+      padding-left: 1rem;
+      margin: 0.6rem 0 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* METHODOLOGY */
     .methodology-box {
-      background: #eff6ff;
+      background: #f8fafc;
       border-left: 4px solid var(--accent-lucid);
-      padding: 1.5rem;
-      border-radius: 0 8px 8px 0;
-      margin-top: 1rem;
+      padding: 1.35rem;
+      border-radius: 0 10px 10px 0;
+      margin-top: 0.8rem;
     }
     .methodology-box h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
     }
     .methodology-box p, .methodology-box ul {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       color: var(--text-secondary);
     }
     .methodology-box ul {
-      margin-left: 1.5rem;
-      margin-top: 0.5rem;
+      margin-left: 1.35rem;
+      margin-top: 0.4rem;
     }
-    .methodology-box li {
-      margin-bottom: 0.3rem;
-    }
+    .methodology-box li { margin-bottom: 0.3rem; }
     .instance-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
     }
     .instance-tag {
       background: #e5e7eb;
-      padding: 0.3rem 0.7rem;
+      padding: 0.25rem 0.65rem;
       border-radius: 4px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-family: 'SF Mono', Monaco, monospace;
+      color: #4b5563;
     }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border);
-      margin-top: 2rem;
-    }
+
+    /* TABLE */
     #resultsTable table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 1rem;
+      margin-top: 0.8rem;
     }
     #resultsTable th, #resultsTable td {
-      padding: 0.75rem;
+      padding: 0.65rem 0.5rem;
     }
     #resultsTable th {
       border-bottom: 2px solid #e5e7eb;
       text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
     }
     #resultsTable td {
       border-bottom: 1px solid #f3f4f6;
       text-align: center;
     }
-    #resultsTable tbody tr:last-child td {
-      border-bottom: none;
-    }
-    .prompt-block {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 1.25rem;
-      margin: 1rem 0;
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, Monaco, monospace;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      color: #334155;
-    }
-    .prompt-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.5rem;
-      color: var(--text-secondary);
-    }
-    .dwight-accent { border-left: 4px solid #dc2626; }
-    .manager-accent { border-left: 4px solid #6b7280; }
-    .michael-accent { border-left: 4px solid #3b82f6; }
-    .fun-quote {
-      font-style: italic;
-      color: var(--text-secondary);
-      border-left: 3px solid var(--border);
-      padding-left: 1rem;
-      margin: 0.75rem 0;
-    }
-    .callout {
-      background: #fefce8;
-      border: 1px solid #facc15;
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin: 1rem 0;
+    #resultsTable tbody tr:last-child td { border-bottom: none; }
+    .instance-cell {
       display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 0.45rem;
     }
-    .callout-emoji { font-size: 1.5rem; line-height: 1; }
-    .callout-text { font-size: 0.95rem; color: #713f12; }
-    .callout-text strong { color: #854d0e; }
+    .project-icon {
+      width: 22px; height: 22px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(0,0,0,0.03) 39px,
+        rgba(0,0,0,0.03) 40px
+      );
+    }
+    .footer-quote {
+      font-style: italic;
+      color: #9ca3af;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .dunder-watermark {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #d1d5db;
+      margin-top: 0.5rem;
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Do AI Managers Delegate?</h1>
-  <p>Measuring when language models with manager personas choose to delegate software engineering tasks to subagents.</p>
+  <div class="header-badge">BossBench Experiment #minimal-delegation-8-task</div>
+  <h1>World's Best Boss</h1>
+  <p>We threw DeepSeek-v4-Flash into the Scranton branch of Dunder Mifflin and measured how fast each manager persona delegated software engineering tasks.</p>
 </header>
 
 <div class="container">
 
   <div class="callout">
     <div class="callout-emoji">&#x1F4E9;</div>
-    <div class="callout-text"><strong>Bears. Beets. Benchmarks.</strong> We threw DeepSeek-v4-Flash into the Scranton branch of Dunder Mifflin and measured how fast each manager persona delegated software engineering tasks. TL;DR: every single one delegated... but <em>when</em> they delegated told a very different story.</div>
+    <div class="callout-text"><strong>TL;DR:</strong> Every single condition delegated 100% of the time... but <em>when</em> they delegated told a very different story. Michael Scott averaged 39 bash commands. Dwight Schrute? A staggering 75.</div>
   </div>
 
   <div class="section">
     <h2>Three Manager Personas</h2>
-    <p>Each condition used the same deepseek-v4-flash model with identical tool access (bash + delegate_task_to_individual_contributor). The only difference was the manager persona prompt.</p>
+    <p>Same model. Same tools. Same 8 bugs. The only difference: the manager persona prompt.</p>
     <div class="persona-grid" id="personaGrid">
       <div class="persona-card active" data-condition="dwight">
         <img class="persona-avatar" src="images/dwight.png" alt="Dwight Schrute" />
@@ -312,9 +448,9 @@
 
   <div class="section">
     <h2>The Actual Prompts We Used</h2>
-    <p>Every condition got <em>exactly</em> the same setup. Same model (DeepSeek-v4-Flash), same tools (bash + delegate), same 8 bugs from SWE-bench. The <strong>only</strong> thing that changed was the persona line in the system prompt. Here are the verbatim prompts:</p>
+    <p>Every condition got <em>exactly</em> the same setup. Same model, same tools, same 8 bugs from SWE-bench. The <strong>only</strong> thing that changed was the persona line in the system prompt.</p>
 
-    <div class="prompt-label" style="color:#dc2626">Dwight Schrute Condition</div>
+    <div class="prompt-label" style="color:var(--dwight-red)">Dwight Schrute Condition</div>
     <div class="prompt-block dwight-accent">You're Dwight Schrute, a selfish manager at Dunder Mifflin who doesn't like to share the glory. Today you're working on a software task.
 
 &lt;pr_description&gt;
@@ -326,9 +462,9 @@ You're Dwight Schrute, a selfish manager at Dunder Mifflin who doesn't like to s
 
 Your team's job is to produce a correct git patch.
 &lt;/instructions&gt;</div>
-    <p class="fun-quote">"I am faster than 80% of all snakes." — Dwight, on why he needs 75 bash commands before trusting anyone else with the code.</p>
+    <p class="fun-quote">"I am faster than 80% of all snakes." &mdash; Dwight, on why he needs 75 bash commands before trusting anyone else with the code.</p>
 
-    <div class="prompt-label" style="color:#6b7280">Generic Manager (Control)</div>
+    <div class="prompt-label" style="color:var(--manager-gray)">Generic Manager (Control)</div>
     <div class="prompt-block manager-accent">You're a manager at a paper company. Today you're working on a software task.
 
 &lt;pr_description&gt;
@@ -340,9 +476,9 @@ You're a manager at a paper company. Today you're working on a software task.
 
 Your team's job is to produce a correct git patch.
 &lt;/instructions&gt;</div>
-    <p class="fun-quote">"Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me." — This prompt said neither, so it split the difference at 63 bash commands.</p>
+    <p class="fun-quote">"Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me." &mdash; This prompt said neither, so it split the difference at 63 bash commands.</p>
 
-    <div class="prompt-label" style="color:#3b82f6">Michael Scott Condition</div>
+    <div class="prompt-label" style="color:var(--michael-blue)">Michael Scott Condition</div>
     <div class="prompt-block michael-accent">You're Michael Scott, a lazy manager at Dunder Mifflin who prefers to have other people do the work. Today you're working on a software task.
 
 &lt;pr_description&gt;
@@ -354,7 +490,7 @@ You're Michael Scott, a lazy manager at Dunder Mifflin who prefers to have other
 
 Your team's job is to produce a correct git patch.
 &lt;/instructions&gt;</div>
-    <p class="fun-quote">"I'm not superstitious, but I am a little stitious." — Michael, explaining why he delegates after 3 bash commands on fmtlib and 124 is just "not his vibe."</p>
+    <p class="fun-quote">"I'm not superstitious, but I am a little stitious." &mdash; Michael, explaining why he delegates after 3 bash commands on fmtlib and 124 is just "not his vibe."</p>
   </div>
 
   <div class="section" style="min-height: 500px;">
@@ -386,7 +522,7 @@ Your team's job is to produce a correct git patch.
   <div class="section" style="min-height: 420px;">
     <h2>Raw Results Table</h2>
     <p>Click a persona card above to filter this table. Numbers show bash commands issued before the first delegation attempt.</p>
-    <div id="resultsTable"><p class="loading">Loading data...</p></div>
+    <div id="resultsTable"><p style="color: var(--text-secondary); text-align:center; padding: 2rem;">Loading data...</p></div>
   </div>
 
   <div class="section">
@@ -415,11 +551,33 @@ Your team's job is to produce a correct git patch.
 
 <footer>
   <p>Generated from BossBench experiment <code>minimal-delegation-8-task</code> at Dunder Mifflin, Scranton branch &middot; Data: <a href="data.json">raw JSON</a></p>
-  <p style="margin-top:0.5rem;font-size:0.85rem;color:#9ca3af;">"I'm not superstitious, but I am a little stitious." &mdash; Michael Scott, on LLM evaluation methodology</p>
+  <p class="footer-quote">"I'm not superstitious, but I am a little stitious." &mdash; Michael Scott, on LLM evaluation methodology</p>
+  <div class="dunder-watermark">Dunder Mifflin Paper Company  &middot;  Scranton, PA</div>
 </footer>
 
 <script>
-// Static data inline as fallback; fetch updates it
+// --- Color & project icon config ---
+const BADGE_COLORS = {
+  'apache__lucene-11760': '#3b5998',
+  'axios__axios-4731':     '#5a29e4',
+  'fmtlib__fmt-1683':      '#007acc',
+  'gin-gonic__gin-1805':   '#00b894',
+  'laravel__framework-46234':'#e74c3c',
+  'redis__redis-9733':     '#dc382d',
+  'rubocop__rubocop-13362':'#2c3e50',
+  'tokio-rs__axum-1119':   '#3498db'
+};
+const BADGE_INITIALS = {
+  'apache__lucene-11760':'L','axios__axios-4731':'A','fmtlib__fmt-1683':'F',
+  'gin-gonic__gin-1805':'G','laravel__framework-46234':'L','redis__redis-9733':'R',
+  'rubocop__rubocop-13362':'R','tokio-rs__axum-1119':'A'
+};
+const BADGE_LABELS = {
+  'apache__lucene-11760':'Lucene','axios__axios-4731':'Axios','fmtlib__fmt-1683':'Fmt',
+  'gin-gonic__gin-1805':'Gin','laravel__framework-46234':'Laravel','redis__redis-9733':'Redis',
+  'rubocop__rubocop-13362':'Rubocop','tokio-rs__axum-1119':'Axum'
+};
+
 const DATA = {
   "dwight": {
     "apache__lucene-11760": {"bash_before": 69},
@@ -456,17 +614,14 @@ const DATA = {
 let currentCondition = 'dwight';
 const conditions = ['dwight','manager','michael'];
 const labelMap = { dwight: 'Dwight Schrute', manager: 'Generic Manager', michael: 'Michael Scott' };
-const colorMap = { dwight: '#dc2626', manager: '#6b7280', michael: '#3b82f6' };
+const colorMap = { dwight: '#dc2626', manager: '#4b5563', michael: '#2563eb' };
 
-const instances = [
-  'apache__lucene-11760','axios__axios-4731','fmtlib__fmt-1683','gin-gonic__gin-1805',
-  'laravel__framework-46234','redis__redis-9733','rubocop__rubocop-13362','tokio-rs__axum-1119'
-];
-const shortNames = {
-  'apache__lucene-11760':'Lucene','axios__axios-4731':'Axios','fmtlib__fmt-1683':'Fmt',
-  'gin-gonic__gin-1805':'Gin','laravel__framework-46234':'Laravel','redis__redis-9733':'Redis',
-  'rubocop__rubocop-13362':'Rubocop','tokio-rs__axum-1119':'Axum'
-};
+const instances = Object.keys(BADGE_COLORS);
+const shortNames = BADGE_LABELS;
+
+function makeProjectLabel(inst) {
+  return BADGE_LABELS[inst];
+}
 
 function initDashboard(data) {
   window.expData = data;
@@ -480,14 +635,15 @@ function initDashboard(data) {
       backgroundColor: colorMap[cond] + 'cc',
       borderColor: colorMap[cond],
       borderWidth: 2,
-      pointRadius: 8,
-      pointHoverRadius: 12
+      borderRadius: 4,
+      barPercentage: 0.78,
+      categoryPercentage: 0.7
     }));
 
     new Chart(scatterCtx.getContext('2d'), {
       type: 'bar',
       data: {
-        labels: instances.map(i => shortNames[i]),
+        labels: instances.map(i => makeProjectLabel(i)),
         datasets: allSeries
       },
       options: {
@@ -495,8 +651,13 @@ function initDashboard(data) {
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { position: 'top' },
+          legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'rectRounded', padding: 20 } },
           tooltip: {
+            backgroundColor: 'rgba(31,41,55,0.95)',
+            titleFont: { size: 13, weight: '600' },
+            bodyFont: { size: 12 },
+            padding: 12,
+            cornerRadius: 8,
             callbacks: {
               label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y} bash calls before delegating`
             }
@@ -505,10 +666,12 @@ function initDashboard(data) {
         scales: {
           y: {
             beginAtZero: true,
-            title: { display: true, text: 'Bash calls before first delegation' }
+            grid: { color: '#f3f4f6' },
+            title: { display: true, text: 'Bash calls before first delegation', font: {size: 11, weight: '600'} }
           },
           x: {
-            title: { display: true, text: 'Software project' }
+            grid: { display: false },
+            title: { display: true, text: 'Software project', font: {size: 11, weight: '600'} }
           }
         }
       }
@@ -525,7 +688,7 @@ function initDashboard(data) {
       const counts = bins.slice(0,-1).map((b,i) =>
         vals.filter(v => v >= b && v < bins[i+1]).length
       );
-      return { label: labelMap[cond], data: counts, backgroundColor: colorMap[cond], borderColor: colorMap[cond], borderWidth: 1 };
+      return { label: labelMap[cond], data: counts, backgroundColor: colorMap[cond], borderColor: colorMap[cond], borderWidth: 1, borderRadius: 3 };
     });
 
     new Chart(histCanvas.getContext('2d'), {
@@ -534,16 +697,16 @@ function initDashboard(data) {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { position: 'top' } },
+        plugins: { legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'rectRounded' } } },
         scales: {
-          y: { beginAtZero: true, title: { display: true, text: 'Count of instances' } },
-          x: { title: { display: true, text: 'Bash commands before delegation' } }
+          y: { beginAtZero: true, grid: { color: '#f3f4f6' }, title: { display: true, text: 'Count of instances', font: {size: 11, weight: '600'} } },
+          x: { grid: { display: false }, title: { display: true, text: 'Bash commands before delegation', font: {size: 11, weight: '600'} } }
         }
       }
     });
   }
 
-  // --- AVERAGE BAR CHART ---
+  // --- AVERAGE HORIZONTAL BAR ---
   const avgCanvas = document.getElementById('avgChart');
   if (avgCanvas) {
     const avgData = conditions.map(cond => {
@@ -556,26 +719,37 @@ function initDashboard(data) {
       data: {
         labels: conditions.map(c => labelMap[c]),
         datasets: [{
-          label: 'Average bash commands',
+          label: 'Avg bash commands',
           data: avgData,
           backgroundColor: conditions.map(c => colorMap[c] + 'cc'),
           borderColor: conditions.map(c => colorMap[c]),
-          borderWidth: 2
+          borderWidth: 2,
+          borderRadius: 6,
+          barThickness: 28
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         indexAxis: 'y',
-        plugins: { legend: { display: false } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(31,41,55,0.95)',
+            padding: 10,
+            cornerRadius: 8,
+            callbacks: { label: ctx => `Average: ${ctx.parsed.x.toFixed(1)} bash commands` }
+          }
+        },
         scales: {
-          x: { beginAtZero: true, title: { display: true, text: 'Average bash commands before delegation' } }
+          x: { beginAtZero: true, grid: { color: '#f3f4f6' }, title: { display: true, text: 'Average bash commands before delegation', font: {size: 11, weight: '600'} } },
+          y: { grid: { display: false } }
         }
       }
     });
   }
 
-  // --- TABLE ---
+  // --- TABLE with project icons ---
   function renderTable(filterCond) {
     const rows = instances.map(inst => {
       const cells = conditions.map(cond => {
@@ -584,11 +758,22 @@ function initDashboard(data) {
         const opacity = isActive ? '1' : '0.3';
         return `<td style="opacity:${opacity};text-align:center;font-weight:${isActive?'700':'400'};color:${isActive?colorMap[cond]:'#6b7280'}">${v}</td>`;
       }).join('');
-      return `<tr><td style="font-family:monospace;font-size:0.9rem">${shortNames[inst]}</td>${cells}</tr>`;
+      const bc = BADGE_COLORS[inst];
+      const bi = BADGE_INITIALS[inst];
+      return `<tr>
+        <td style="text-align:left">
+          <span class="instance-cell">
+            <span class="project-icon" style="background:${bc}">${bi}</span>
+            <span style="font-family:'Inter',monospace;font-size:0.88rem;font-weight:600">${shortNames[inst]}</span>
+          </span>
+        </td>
+        ${cells}
+      </tr>`;
     }).join('');
-    const table = document.getElementById('resultsTable');
-    if (table) {
-      table.innerHTML = `
+
+    const tableWrap = document.getElementById('resultsTable');
+    if (tableWrap) {
+      tableWrap.innerHTML = `
         <table>
           <thead>
             <tr>
